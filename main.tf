@@ -17,5 +17,14 @@ resource "aws_route" "routes" {
   transit_gateway_id          = each.value.transit_gateway_id
   vpc_endpoint_id             = each.value.vpc_endpoint_id
   vpc_peering_connection_id   = each.value.vpc_peering_connection_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

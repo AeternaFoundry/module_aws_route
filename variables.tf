@@ -19,6 +19,10 @@ Optional:
     - transit_gateway_id
     - vpc_endpoint_id
     - vpc_peering_connection_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -38,6 +42,11 @@ EOT
     transit_gateway_id          = optional(string)
     vpc_endpoint_id             = optional(string)
     vpc_peering_connection_id   = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
